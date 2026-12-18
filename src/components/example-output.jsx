@@ -1,6 +1,6 @@
 import styles from "./example-output.module.css";
 
-// Output of `npx fta-cli src` (v3.1.0) in the Redux repository, shortened to the
+// Output of `npx fta-cli src` (v3.2.0) in the Redux repository, shortened to the
 // highest-scoring files
 const ROWS = [
   ["createStore.ts", "256", "58.84", "Could be better"],
@@ -52,7 +52,7 @@ export function ExampleOutput() {
           </tbody>
         </table>
         <div className={styles.footer}>
-          15 files analyzed in 0.0072s.
+          Showing 15 of 17 files analyzed in 0.0108s.
         </div>
       </div>
     </div>

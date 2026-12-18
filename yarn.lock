@@ -2962,10 +2962,10 @@ format@^0.2.0:
   resolved "https://registry.yarnpkg.com/format/-/format-0.2.2.tgz#d6170107e9efdc4ed30c9dc39016df942b5cb58b"
   integrity sha512-wzsgA6WOq+09wrU1tsJ09udeR/YZRaeArL9e1wPbFg3GG2yDnC2ldKpxs4xunpFF9DgqCqOIra3bc1HWrJ37Ww==
 
-fta-wasm@^3.1.0:
-  version "3.1.0"
-  resolved "https://registry.yarnpkg.com/fta-wasm/-/fta-wasm-3.1.0.tgz#3bda2c9db6363dee64f312f39f2a66e23ff9df84"
-  integrity sha512-o8TVa+GrXJzppMnvovERH67zCPiRw61tGwp3FLJuNxZSYbbSm47ebTEB3Hak1GqsGJOy3F2kX8XFeNkBy3HpoQ==
+fta-wasm@^3.2.0:
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/fta-wasm/-/fta-wasm-3.2.0.tgz#383fc2bf31ae08a91bc7bc6b54c54c52f71d8de2"
+  integrity sha512-Q9XuDhmyuV3XTYNaoVyuBdZ6VWKSMbmfRDjY5mY3OgS2et7ojVaMuL0YRZB+dsqmbDcCovWEu12IbWufofasMQ==
 
 function-bind@^1.1.2:
   version "1.1.2"
