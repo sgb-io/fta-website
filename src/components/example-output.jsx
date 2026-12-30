@@ -1,14 +1,14 @@
 import styles from "./example-output.module.css";
 
-// Output of `npx fta-cli src` (v3.2.0) in the Redux repository, shortened to the
-// highest-scoring files
+// Output of `npx fta-cli src` (v3.3.0) in Redux at 2352ab0, shortened to the
+// highest-scoring files.
 const ROWS = [
-  ["createStore.ts", "256", "58.84", "Could be better"],
-  ["combineReducers.ts", "162", "54.00", "Could be better"],
-  ["bindActionCreators.ts", "55", "44.39", "OK"],
-  ["compose.ts", "36", "43.48", "OK"],
-  ["utils/kindOf.ts", "58", "43.00", "OK"],
-  ["utils/isAction.ts", "9", "29.44", "OK"],
+  ["createStore.ts", "256", "61.11", "Needs improvement"],
+  ["combineReducers.ts", "162", "56.72", "Could be better"],
+  ["utils/kindOf.ts", "58", "45.39", "OK"],
+  ["types/store.ts", "64", "42.50", "OK"],
+  ["bindActionCreators.ts", "55", "41.23", "OK"],
+  ["applyMiddleware.ts", "55", "40.86", "OK"],
 ];
 
 export function ExampleOutput() {
@@ -52,7 +52,7 @@ export function ExampleOutput() {
           </tbody>
         </table>
         <div className={styles.footer}>
-          Showing 15 of 17 files analyzed in 0.0108s.
+          Showing 15 of 17 files analyzed in 0.0054s.
         </div>
       </div>
     </div>
