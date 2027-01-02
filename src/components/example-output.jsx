@@ -11,9 +11,9 @@ const ROWS = [
   ["applyMiddleware.ts", "55", "40.86", "OK"],
 ];
 
-export function ExampleOutput() {
+export function Terminal({ command, animated = false, children }) {
   return (
-    <div className={styles.terminal}>
+    <div className={`${styles.terminal} ${animated ? styles.animated : ""}`}>
       <div className={styles.titleBar} aria-hidden="true">
         <span />
         <span />
@@ -24,37 +24,79 @@ export function ExampleOutput() {
           <span className={styles.prompt} aria-hidden="true">
             ${" "}
           </span>
-          npx fta-cli src
+          <span
+            className={styles.typed}
+            style={{ "--characters": command.length }}
+          >
+            {command}
+          </span>
+          {animated && <span className={styles.caret} aria-hidden="true" />}
         </div>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th scope="col">File</th>
-              <th scope="col">Num. lines</th>
-              <th scope="col">
-                FTA Score <span>(Lower is better)</span>
-              </th>
-              <th scope="col">Assessment</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ROWS.map(([file, lines, score, assessment]) => (
-              <tr key={file}>
-                <td>{file}</td>
-                <td>{lines}</td>
-                <td>{score}</td>
-                <td>{assessment}</td>
-              </tr>
-            ))}
-            <tr className={styles.more}>
-              <td colSpan={4}>… 9 more files</td>
-            </tr>
-          </tbody>
-        </table>
-        <div className={styles.footer}>
-          Showing 15 of 17 files analyzed in 0.0054s.
-        </div>
+        {children}
       </div>
+    </div>
+  );
+}
+
+/**
+ * The example results table. Pass `onSelect` to make the files clickable, as
+ * the homepage does; without it this is a plain table for the docs.
+ */
+export function ExampleTable({ selected, onSelect }) {
+  return (
+    <>
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            <th scope="col">File</th>
+            <th scope="col">Num. lines</th>
+            <th scope="col">
+              FTA Score <span>(Lower is better)</span>
+            </th>
+            <th scope="col">Assessment</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ROWS.map(([file, lines, score, assessment], i) => (
+            <tr
+              key={file}
+              className={i === selected ? styles.selected : undefined}
+              style={{ "--row": i }}
+            >
+              <td>
+                {onSelect ? (
+                  <button
+                    type="button"
+                    aria-pressed={i === selected}
+                    onClick={() => onSelect(i)}
+                  >
+                    {file}
+                  </button>
+                ) : (
+                  file
+                )}
+              </td>
+              <td>{lines}</td>
+              <td>{score}</td>
+              <td>{assessment}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className={styles.footer} style={{ "--row": ROWS.length }}>
+        <span>… 9 more files</span>
+        <span>Showing 15 of 17 files analyzed in 0.0054s.</span>
+      </div>
+    </>
+  );
+}
+
+export function ExampleOutput() {
+  return (
+    <div className={styles.inDocs}>
+      <Terminal command="npx fta-cli src">
+        <ExampleTable />
+      </Terminal>
     </div>
   );
 }

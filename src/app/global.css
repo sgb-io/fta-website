@@ -1,13 +1,135 @@
+/* Brand colour and page backgrounds are set in src/brand.js */
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --fta-accent: var(--fta-brand-light);
+  --fta-accent-text: var(--fta-brand-text-light);
+  --fta-on-accent: #0b0d12;
+  --fta-bg: var(--fta-bg-light);
+  --fta-fg: #0b0d12;
+  --fta-body: #272d37;
+  --fta-muted: #525a66;
+  --fta-line: #cdd3d8;
+  --fta-box: #ffffff;
+  --fta-box-line: #cdd3d8;
+  --fta-good: #0a7669;
+  --fta-fair: #a15c07;
+  --fta-poor: #c02d1f;
+
+  --fta-font-display: var(--font-funnel-display), "Helvetica Neue", Arial, sans-serif;
+  --fta-font-text: var(--font-funnel-sans), "Helvetica Neue", Arial, sans-serif;
+  --fta-font-mono: var(--font-spline-mono), ui-monospace, Menlo, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+.dark {
+  --fta-accent: var(--fta-brand-dark);
+  --fta-accent-text: var(--fta-brand-text-dark);
+  --fta-on-accent: #0b0d12;
+  --fta-bg: var(--fta-bg-dark);
+  --fta-fg: #f1f5f9;
+  --fta-body: #d3dae3;
+  --fta-muted: #9aa5b3;
+  --fta-line: #272d36;
+  --fta-box: #1a1d24;
+  --fta-box-line: #363d49;
+  --fta-good: #09b7a6;
+  --fta-fair: #f0b454;
+  --fta-poor: #ff8272;
+}
+
+body {
+  background: var(--fta-bg);
+  font-family: var(--fta-font-text);
+  font-feature-settings: normal;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--fta-font-mono);
+}
+
+/* ---- Nextra, dressed to match */
+
+article {
+  color: var(--fta-body);
+}
+
+article :is(h1, h2, h3, h4) {
+  color: var(--fta-fg);
+  font-family: var(--fta-font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+article :is(h1, h2) {
+  border-color: var(--fta-line);
+}
+
+/* Keep one-word titles on one line beside the "Copy page" button */
+@media (max-width: 640px) {
+  article main > h1 {
+    font-size: 1.875rem;
   }
+}
+
+/* The homepage lines up with the navbar */
+article:has([data-fta-home]) {
+  padding: 0 1.5rem;
+}
+
+article main code.nextra-code:not(pre .nextra-code) {
+  border-color: var(--fta-box-line);
+  background: var(--fta-box);
+}
+
+article pre:has(> code.nextra-code) {
+  border: 1px solid var(--fta-box-line);
+  border-radius: 8px;
+  background: var(--fta-box);
+  box-shadow: none;
+}
+
+article main :is(th, td, tr) {
+  border-color: var(--fta-line);
+}
+
+article main tr:nth-child(even) {
+  background: none;
+}
+
+article main table:not([class*="example"], .halstead-table) :is(th, td) {
+  border-width: 0 0 1px;
+  padding-inline: 0 24px;
+  text-align: left;
+  vertical-align: top;
+}
+
+article main table:not([class*="example"], .halstead-table) th {
+  color: var(--fta-muted);
+  font-weight: 400;
+}
+
+.nextra-border {
+  border-color: var(--fta-line);
+}
+
+/* Footer: same page colour, one quiet rule above it */
+div:has(> footer) {
+  background: none;
+}
+
+footer a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+footer a:hover {
+  color: var(--fta-accent-text);
+}
+
+/* The theme's own tint for the current page is too bright for the teal */
+html:not(.dark) aside a.x\:bg-primary-100,
+html:not(.dark) .nextra-mobile-nav a.x\:bg-primary-100 {
+  background: color-mix(in srgb, var(--fta-accent) 20%, transparent);
+  color: var(--fta-accent-text);
 }

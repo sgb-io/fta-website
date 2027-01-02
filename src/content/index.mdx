@@ -2,50 +2,38 @@
 title: Fast TypeScript Analyzer
 ---
 
-import { Tabs } from "nextra/components";
-import { Callout } from "nextra/components";
-import Image from "next/image";
-import { ExampleOutput } from "../components/example-output";
+import { Facts, Hero, Home, Section, Ways } from "../components/home";
+import { Assessment } from "../components/icons";
 
-<h2 align="center" style={{ fontSize: 24, marginBottom: 50, marginTop: 50 }}>
-  Fast TypeScript Analyzer
-</h2>
+<Home>
 
-FTA (Fast TypeScript Analyzer) is a super-fast TypeScript static analysis tool written in Rust. It captures static information about TypeScript code and generates easy-to-understand analytics that tell you about complexity and maintainability issues that you may want to address.
+<Hero title={<>Complexity feedback<br />at agent speed</>}>
+
+FTA (Fast TypeScript Analyzer) is a super-fast static analysis tool written in Rust. It scores how complex every file is, so you and your coding agents know what to simplify next.
+
+</Hero>
+
+<Facts />
+
+<Section columns>
+
+<div>
+
+## How scoring works
 
 FTA uses [swc](https://github.com/swc-project/swc) to parse your code then runs various analytical routines against it to understand how complex and maintainable it is likely to be. JavaScript code is also supported.
 
-<Callout emoji="⚡">
-  FTA is fast: on typical hardware, it can analyze up to{" "}
-  <strong>1600 files per second</strong>.
-</Callout>
+For convenience, FTA generates a single <strong>FTA Score</strong> that serves as a general, overall indication of the quality of a particular TypeScript file. That said, all metrics are exposed and it is up to you to decide how they can enhance productivity for your team.
 
----
+| FTA Score | Assessment                                                                          |
+| --------- | ----------------------------------------------------------------------------------- |
+| > 60      | <Assessment level="poor">Needs improvement - Difficult to maintain</Assessment>     |
+| 50-60     | <Assessment level="fair">Could be better - Reasonably maintainable</Assessment>     |
+| < 50      | <Assessment level="ok">OK - Considered maintainable</Assessment>                    |
 
-<div align="center">
-  [Get Started](/docs/getting-started) · [Playground](/playground) · [GitHub
-  Repository](https://github.com/sgb-io/fta)
 </div>
 
----
-
-## Quickstart
-
-There are several ways to use `fta`. The simplest is to use `fta-cli`:
-
-```
-npx fta-cli path/to/project
-```
-
-Example output against the Redux project's `src` directory:
-
-<ExampleOutput />
-
-For convenience, FTA generates a single <strong>FTA Score</strong> that serves as a general, overall indication of the quality of a particular TypeScript file.
-
-That said, all metrics are exposed and it is up to users to decide how it's metrics can enhance productivity for your team.
-
-The full metrics available for each file:
+<div>
 
 ```json
 {
@@ -70,12 +58,26 @@ The full metrics available for each file:
 }
 ```
 
-You can also see how FTA analyzes individual files by using the [Playground](/playground/).
+</div>
 
-View the full [docs](/docs/getting-started/) to see all the possible ways to use FTA.
+</Section>
 
-## Get Involved
+<Section>
 
-FTA is completely open-source. Get involved by joining the discussion on the [GitHub Repository](https://github.com/sgb-io/fta).
+## Run it anywhere
 
+<Ways />
 
+View the full [docs](/docs/getting-started) to see all the possible ways to use FTA, or see how it analyzes an individual file in the [Playground](/playground).
+
+</Section>
+
+<Section>
+
+## Get involved
+
+FTA is completely open-source. Get involved by joining the discussion on the [GitHub Repository](https://github.com/sgb-io/fta), or give it a star so more people find it.
+
+</Section>
+
+</Home>

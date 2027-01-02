@@ -4,7 +4,35 @@ import { getPageMap } from "nextra/page-map";
 import "nextra-theme-docs/style.css";
 import "./global.css";
 import Script from "next/script";
-import Image from "next/image";
+import localFont from "next/font/local";
+import { BACKGROUND, BRAND_CSS, NEXTRA_COLOR } from "../brand";
+import { Logo } from "../components/logo";
+
+const funnelDisplay = localFont({
+  src: "../fonts/funnel-display-latin-wght-normal.woff2",
+  weight: "300 800",
+  variable: "--font-funnel-display",
+});
+
+const funnelSans = localFont({
+  src: [
+    { path: "../fonts/funnel-sans-latin-wght-normal.woff2", style: "normal" },
+    { path: "../fonts/funnel-sans-latin-wght-italic.woff2", style: "italic" },
+  ],
+  weight: "300 800",
+  variable: "--font-funnel-sans",
+});
+
+const splineMono = localFont({
+  src: "../fonts/spline-sans-mono-latin-wght-normal.woff2",
+  weight: "300 700",
+  variable: "--font-spline-mono",
+  adjustFontFallback: false,
+});
+
+const fonts = [funnelDisplay, funnelSans, splineMono]
+  .map((font) => font.variable)
+  .join(" ");
 
 const GA_TRACKING_ID = "G-R9CFR6RFX1";
 
@@ -21,10 +49,19 @@ export const metadata = {
     title: "FTA",
   },
   other: {
-    "msapplication-TileColor": "#ffffff",
+    "msapplication-TileColor": "#3bcebd",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "FTA: Fast TypeScript Analyzer",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "FTA: Complexity feedback at agent speed" }],
+  },
+  twitter: {
+    card: "summary_large_image",
   },
   icons: {
     icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
@@ -36,12 +73,7 @@ export const metadata = {
 export default async function RootLayout({ children }) {
   const navbar = (
     <Navbar
-      logo={
-        <>
-          <Image src="/fta-logo.png" width={74} height={45} alt="FTA" />
-          <span style={{ marginLeft: 10 }}>Fast TypeScript Analyzer</span>
-        </>
-      }
+      logo={<Logo />}
       projectLink="https://github.com/sgb-io/fta"
     />
   );
@@ -49,9 +81,9 @@ export default async function RootLayout({ children }) {
   const pageMap = await getPageMap();
 
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning>
-      <Head>
-        <meta name="theme-color" content="#ffffff" />
+    <html lang="en" dir="ltr" className={fonts} suppressHydrationWarning>
+      <Head color={NEXTRA_COLOR} backgroundColor={BACKGROUND}>
+        <style dangerouslySetInnerHTML={{ __html: BRAND_CSS }} />
         <link
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css"

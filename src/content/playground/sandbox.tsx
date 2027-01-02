@@ -1,24 +1,16 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { Callout } from "nextra/components";
-import dedent from "dedent";
 import init, { analyze_file_wasm } from "fta-wasm";
+import { ScoreScale } from "../../components/score-scale";
+import { CodeEditor } from "./code-editor";
+import { SAMPLE_CODE } from "./sample-code";
 
 import "./sandbox.css";
 
 import type { AnalysisResult } from "./types";
-
-const DEFAULT_CODE_SAMPLE = dedent`
-  // Paste your TypeScript code here
-
-  function add(a: number, b: number) {
-    return a + b;
-  }
-  
-  add(2, 4);
-`;
 
 // fta-wasm does not have the retry logic; replicate it here
 async function runFta(sourceCode: string) {
@@ -29,26 +21,22 @@ async function runFta(sourceCode: string) {
   }
 }
 
-function getFtaAssessment(score: number | undefined) {
-  if (!score) return "";
-
-  if (score > 60)
-    return <span className="output-needs-improvement">Needs Improvement</span>;
-
-  if (score > 50)
-    return <span className="output-could-be-better">Could be better</span>;
-
-  return <span className="output-ok">OK - Considered Maintainable</span>;
+function getFtaAssessment(score: number) {
+  if (score > 60) return "Needs improvement";
+  if (score > 50) return "Could be better";
+  return "OK";
 }
 
 function Playground() {
   const [error, setError] = useState<string>();
   const [output, setOutput] = useState<AnalysisResult>();
-  const [codeContent, setCodeContent] = useState(DEFAULT_CODE_SAMPLE);
+  const [codeContent, setCodeContent] = useState(SAMPLE_CODE);
 
-  const updateOutput = useCallback(async () => {
+  // Takes the code as an argument: reading it from state here would analyze the
+  // text as it was before the latest keystroke
+  async function updateOutput(sourceCode: string) {
     try {
-      const output = await runFta(codeContent);
+      const output = await runFta(sourceCode);
       setError(undefined);
       setOutput(JSON.parse(output) as AnalysisResult);
     } catch (e) {
@@ -57,20 +45,19 @@ function Playground() {
         "Unable to parse and analyze input - please ensure you supplied valid TypeScript or JavaScript code. If using JSX, ensure you aren't mixing ambiguous syntax."
       );
     }
-  }, [codeContent]);
+  }
 
   // Initiate wasm module, trigger first analysis
   useEffect(() => {
     (async () => {
       await init();
-      await updateOutput();
+      await updateOutput(SAMPLE_CODE);
     })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function onUpdateCodeContent(newContent: string) {
     setCodeContent(newContent);
-    await updateOutput();
+    await updateOutput(newContent);
   }
 
   const analysisOutput = error ? (
@@ -91,26 +78,19 @@ function Playground() {
       </span>
     </Callout>
   ) : (
-    <div style={{ marginTop: 10 }} className="sandbox-output">
-      <ul>
-        <li>
-          <span style={{ fontSize: 18 }}>
-            <span>
-              <strong>FTA Score:</strong>
-            </span>{" "}
-            {output?.fta_score.toFixed(0)} (Lower is better)
-          </span>
-        </li>
-        <li>
-          <span style={{ fontSize: 18, margin: "10px 0", display: "block" }}>
-            {getFtaAssessment(output?.fta_score)}
-          </span>
-        </li>
-      </ul>
+    <div className="sandbox-output">
+      {output && (
+        <ScoreScale
+          score={output.fta_score}
+          assessment={getFtaAssessment(output.fta_score)}
+        />
+      )}
       <table className="halstead-table">
         <thead>
-          <th>Item</th>
-          <th>Result</th>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Result</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
@@ -121,8 +101,10 @@ function Playground() {
             <td>Cyclomatic Complexity</td>
             <td>{output?.cyclo}</td>
           </tr>
-          <tr>
-            <td colSpan={2}>Halstead</td>
+          <tr className="halstead-heading">
+            <th colSpan={2} scope="colgroup">
+              Halstead
+            </th>
           </tr>
           <tr>
             <td>Unique / Total Operators</td>
@@ -174,16 +156,17 @@ function Playground() {
   return (
     <div className="sandbox-container">
       <div className="sandbox-left">
-        <h2 style={{ fontSize: 18 }}>Input</h2>
-        <textarea
-          className="sandbox-textarea"
+        <label className="sandbox-label" htmlFor="sandbox-input">
+          Input
+        </label>
+        <CodeEditor
+          id="sandbox-input"
           value={codeContent}
-          onChange={(e) => onUpdateCodeContent(e.target.value)}
-          onBlur={(e) => onUpdateCodeContent(e.target.value)}
+          onChange={onUpdateCodeContent}
         />
       </div>
       <div className="sandbox-right">
-        <h2 style={{ fontSize: 18 }}>Output</h2>
+        <h2 className="sandbox-label">Output (lower is better)</h2>
         {analysisOutput}
         <div className="output-tip">
           <Callout emoji="💡" type="info">

@@ -1,0 +1,341 @@
+.home {
+  padding-bottom: 40px;
+  color: var(--fta-fg);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.home h1,
+.home h2,
+.home h3 {
+  color: inherit;
+  font-family: var(--fta-font-display);
+  text-wrap: balance;
+}
+
+/* ---- intro */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 44px 0 48px;
+  text-align: center;
+}
+
+.intro h1 {
+  max-width: 13em;
+  font-size: clamp(28px, min(8.6vw, 24px + 3.55vw), 75px);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.lede {
+  max-width: 62ch;
+  font-size: 19px;
+  text-wrap: balance;
+}
+
+.start {
+  width: 100%;
+  max-width: 620px;
+}
+
+.start .tabs {
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0 2px;
+  border-bottom: 2px solid transparent;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  border-bottom-color: var(--fta-line);
+}
+
+.tab[aria-pressed="true"] {
+  border-bottom-color: var(--fta-accent);
+}
+
+.home button:focus-visible,
+.home a:focus-visible,
+.ways pre:focus-visible {
+  outline: 2px solid var(--fta-accent-text);
+  outline-offset: 2px;
+}
+
+.copyBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 5px 5px 18px;
+  border: 1px solid var(--fta-box-line);
+  border-radius: 8px;
+  background: var(--fta-box);
+  text-align: left;
+}
+
+.copyBox code {
+  font-family: var(--fta-font-mono);
+  font-size: 14px;
+  animation: wipe 0.45s steps(24) backwards;
+}
+
+/* Flags such as --json would otherwise break after their dashes */
+.copyBox code span {
+  white-space: nowrap;
+}
+
+.copyBox button {
+  flex: none;
+  width: 92px;
+  min-height: 44px;
+  border-radius: 5px;
+  background: var(--fta-accent);
+  color: var(--fta-on-accent);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---- terminal and scanner */
+
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 40px;
+}
+
+.terminal {
+  flex: 1.5 1 560px;
+  min-width: 0;
+}
+
+.terminal > div {
+  min-height: 100%;
+}
+
+.json {
+  margin-top: 12px;
+  color: #c3ccd8;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.hot {
+  color: var(--fta-brand-dark);
+}
+
+.file {
+  display: flex;
+  flex: 1 1 340px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.fileBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+}
+
+.fileBar .tabs {
+  gap: 0 16px;
+}
+
+.fileName {
+  font-family: var(--fta-font-mono);
+  font-size: 15px;
+}
+
+.pause {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-right: -14px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.canvas {
+  position: relative;
+  height: 318px;
+}
+
+.canvas canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 640px) {
+  .canvas {
+    height: 250px;
+  }
+}
+
+.legend {
+  display: flex;
+  gap: 24px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.operators::before,
+.operands::before {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--fta-accent);
+  content: "";
+}
+
+.operands::before {
+  background: var(--fta-fg);
+}
+
+/* ---- facts */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 24px 40px;
+  padding-top: 72px;
+}
+
+.facts div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--fta-line);
+}
+
+.facts dt {
+  color: var(--fta-muted);
+}
+
+.facts dd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fta-font-display);
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.facts svg {
+  color: var(--fta-accent);
+}
+
+/* ---- sections written in index.mdx */
+
+.section {
+  padding-top: 104px;
+}
+
+.section h2 {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  font-size: clamp(28px, 3.1vw, 44px);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.section > p {
+  max-width: 62ch;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 40px 80px;
+}
+
+.columns > div {
+  min-width: 0;
+}
+
+.columns > div > p {
+  max-width: 62ch;
+}
+
+.columns table {
+  display: table;
+  width: 100%;
+}
+
+/* ---- run it anywhere */
+
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 36px 32px;
+  padding-top: 16px;
+}
+
+.ways > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ways h3 {
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.3;
+}
+
+.ways pre {
+  margin-top: auto;
+  padding: 11px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--fta-box-line);
+  border-radius: 8px;
+  background: var(--fta-box);
+  font-family: var(--fta-font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copyBox code {
+    animation: none;
+  }
+}
