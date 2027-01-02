@@ -95,6 +95,11 @@
   animation: wipe 0.45s steps(24) backwards;
 }
 
+/* Flags such as --json would otherwise break after their dashes */
+.copyBox code span {
+  white-space: nowrap;
+}
+
 .copyBox button {
   flex: none;
   width: 92px;

@@ -3,23 +3,14 @@
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { Callout } from "nextra/components";
-import dedent from "dedent";
 import init, { analyze_file_wasm } from "fta-wasm";
 import { ScoreScale } from "../../components/score-scale";
+import { CodeEditor } from "./code-editor";
+import { SAMPLE_CODE } from "./sample-code";
 
 import "./sandbox.css";
 
 import type { AnalysisResult } from "./types";
-
-const DEFAULT_CODE_SAMPLE = dedent`
-  // Paste your TypeScript code here
-
-  function add(a: number, b: number) {
-    return a + b;
-  }
-  
-  add(2, 4);
-`;
 
 // fta-wasm does not have the retry logic; replicate it here
 async function runFta(sourceCode: string) {
@@ -39,7 +30,7 @@ function getFtaAssessment(score: number) {
 function Playground() {
   const [error, setError] = useState<string>();
   const [output, setOutput] = useState<AnalysisResult>();
-  const [codeContent, setCodeContent] = useState(DEFAULT_CODE_SAMPLE);
+  const [codeContent, setCodeContent] = useState(SAMPLE_CODE);
 
   // Takes the code as an argument: reading it from state here would analyze the
   // text as it was before the latest keystroke
@@ -60,7 +51,7 @@ function Playground() {
   useEffect(() => {
     (async () => {
       await init();
-      await updateOutput(DEFAULT_CODE_SAMPLE);
+      await updateOutput(SAMPLE_CODE);
     })();
   }, []);
 
@@ -168,13 +159,10 @@ function Playground() {
         <label className="sandbox-label" htmlFor="sandbox-input">
           Input
         </label>
-        <textarea
+        <CodeEditor
           id="sandbox-input"
-          className="sandbox-textarea"
-          spellCheck={false}
           value={codeContent}
-          onChange={(e) => onUpdateCodeContent(e.target.value)}
-          onBlur={(e) => onUpdateCodeContent(e.target.value)}
+          onChange={onUpdateCodeContent}
         />
       </div>
       <div className="sandbox-right">

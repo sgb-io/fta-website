@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import files from "../../data/redux-scan.json";
 import { ExampleTable, Terminal } from "../example-output";
 import { ScoreScale } from "../score-scale";
@@ -9,7 +9,7 @@ import styles from "./home.module.css";
 
 const COMMAND = "npx fta-cli path/to/project";
 const AGENT_PROMPT =
-  "Run npx fta-cli src --json. Refactor any file with an fta_score over 60, then run it again.";
+  "Run `npx fta-cli src --json`. Suggest ways we can reduce complexity in the top 5 files.";
 
 const FIRST_FILE = 1; // combineReducers.ts, the file the docs use throughout
 
@@ -41,7 +41,14 @@ function CopyBox({ text }) {
 
   return (
     <div className={styles.copyBox}>
-      <code>{text}</code>
+      <code>
+        {text.split(" ").map((word, i) => (
+          <Fragment key={i}>
+            {i > 0 && " "}
+            <span>{word}</span>
+          </Fragment>
+        ))}
+      </code>
       <button type="button" onClick={copy}>
         <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
       </button>

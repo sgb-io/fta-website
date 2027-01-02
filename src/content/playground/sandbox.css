@@ -23,25 +23,73 @@
   letter-spacing: 0;
 }
 
-.sandbox-textarea {
+.code-editor {
+  position: relative;
+  display: flex;
   flex: 1;
-  width: 100%;
-  min-height: 320px;
-  padding: 18px 20px;
+  min-height: 420px;
   border: 1px solid #2b313b;
   border-radius: 10px;
   background: #0b0d12;
   color: #e8edf4;
-  font-family: var(--fta-font-mono);
-  font-size: 14px;
-  line-height: 1.6;
-  resize: vertical;
-  caret-color: var(--fta-brand-dark);
 }
 
-.sandbox-textarea:focus-visible {
+.code-editor:focus-within {
   outline: 2px solid var(--fta-accent-text);
   outline-offset: 2px;
+}
+
+/* Both layers need identical text metrics, or the cursor drifts off the code */
+.code-editor-view,
+.code-editor-input {
+  padding: 18px 20px;
+  font-family: var(--fta-font-mono);
+  font-size: 14px;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  line-height: 1.6;
+  tab-size: 2;
+  white-space: pre;
+}
+
+.code-editor-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.code-editor-input {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: 9px;
+  outline: none;
+  background: none;
+  color: inherit;
+  caret-color: var(--fta-brand-dark);
+  color-scheme: dark;
+  resize: vertical;
+}
+
+.code-editor-input.colored {
+  color: transparent;
+}
+
+.code-editor-input::selection {
+  background: rgb(9 183 166 / 35%);
+}
+
+/* High-contrast modes set their own text color: show the plain text instead */
+@media (forced-colors: active) {
+  .code-editor-view {
+    display: none;
+  }
+
+  .code-editor-input.colored {
+    color: CanvasText;
+  }
 }
 
 .halstead-table {
