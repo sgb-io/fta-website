@@ -1,5 +1,5 @@
-// A realistic file that scores "Could be better", so there is something to
-// improve. Kept narrow so that it fits the editor without scrolling sideways.
+// A realistic file that scores just under 50, "OK". Kept narrow so that it fits
+// the editor without scrolling sideways.
 export const SAMPLE_CODE = `// Edit this example, or paste your own TypeScript
 
 type Plan = "free" | "team" | "enterprise";
@@ -77,9 +77,7 @@ export function calculateTotal(order: Order) {
       throw new Error(\`Bad quantity for \${item.sku}\`);
     }
 
-    // Ten or more of the same item costs 5% less
-    const bulkRate = quantity >= 10 ? 0.95 : 1;
-    const price = quantity * unitPrice * bulkRate;
+    const price = quantity * unitPrice;
     subtotal += price;
 
     if (item.taxable !== false) {
@@ -102,14 +100,12 @@ export function calculateTotal(order: Order) {
   const tax = taxable * (1 - discount) * taxRate;
   const shipping = shippingCost(order.country, net);
 
-  const total = net + tax + shipping;
-
   return {
     subtotal,
     discount: subtotal - net,
     tax,
     shipping,
-    total: Math.round(total * 100) / 100,
+    total: net + tax + shipping,
   };
 }
 `;
