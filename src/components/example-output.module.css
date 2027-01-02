@@ -1,55 +1,66 @@
+/* The terminal stays dark in both themes */
 .terminal {
   container-type: inline-size;
-  margin-top: 1.25rem;
   overflow: hidden;
-  border: 1px solid #30363d;
+  border: 1px solid #2b313b;
   border-radius: 10px;
-  background: #0d1117;
-  color: #e6edf3;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #0b0d12;
+  color: #e8edf4;
+  font-family: var(--fta-font-mono);
   font-size: 14px;
   line-height: 1.5;
+}
+
+.inDocs {
+  margin-top: 1.25rem;
 }
 
 .titleBar {
   display: flex;
   gap: 8px;
   padding: 12px 16px;
-  border-bottom: 1px solid #30363d;
-  background: #161b22;
+  border-bottom: 1px solid #2b313b;
+  background: #15181f;
 }
 
 .titleBar span {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #484f58;
+  background: #4a5261;
 }
 
 .screen {
-  padding: 18px 20px 20px;
+  padding: 16px 20px 18px;
 }
 
 .prompt {
-  color: #58a6ff;
+  color: var(--fta-brand-dark);
   user-select: none;
+  white-space: pre;
+}
+
+.typed {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 100%;
+  vertical-align: bottom;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .table {
   width: 100%;
-  margin: 14px 0;
+  margin: 12px 0;
   border-collapse: collapse;
 }
 
 .table th,
 .table td {
-  padding: 8px 16px 8px 0;
-  border-bottom: 1px solid #21262d;
+  height: 45px;
+  padding: 0 16px 0 0;
+  border-bottom: 1px solid #1e232c;
   text-align: left;
-  vertical-align: baseline;
-}
-
-.table td {
   white-space: nowrap;
 }
 
@@ -59,36 +70,128 @@
 }
 
 .table th {
-  border-bottom-color: #484f58;
+  height: auto;
+  padding: 8px 16px 8px 0;
+  border-bottom-color: #4a5261;
   font-weight: 600;
+  vertical-align: top;
 }
 
 .table th span {
   display: block;
-  color: #9198a1;
+  color: #9aa5b3;
   font-weight: 400;
 }
 
-.table .more td {
-  color: #9198a1;
+.table button {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+.table button:hover,
+.selected button {
+  text-decoration: underline;
+}
+
+.table button:focus-visible {
+  outline: 2px solid var(--fta-brand-dark);
+  outline-offset: -2px;
+}
+
+.selected {
+  color: var(--fta-brand-dark);
 }
 
 .footer {
-  color: #9198a1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  color: #9aa5b3;
 }
 
-/* Narrow screens: shrink and wrap rather than crop */
+/* Homepage only: type the command, then drop the results in */
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  background: var(--fta-brand-dark);
+  opacity: 0;
+  vertical-align: -0.18em;
+}
+
+.animated .typed {
+  animation: type 0.7s steps(15) 0.25s backwards;
+}
+
+.animated .caret {
+  animation: caret 1.2s steps(1) backwards;
+}
+
+.animated tbody tr,
+.animated .footer {
+  animation: arrive 0.2s ease-out backwards;
+  animation-delay: calc(1.05s + var(--row) * 45ms);
+}
+
+@keyframes type {
+  from {
+    max-width: 0;
+  }
+
+  to {
+    max-width: calc(var(--characters) * 1ch);
+  }
+}
+
+@keyframes caret {
+  0%,
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated .typed,
+  .animated .caret,
+  .animated tbody tr,
+  .animated .footer {
+    animation: none;
+  }
+}
+
+/* Narrow screens: shrink, wrap and drop the least important column */
 @container (max-width: 600px) {
   .screen {
-    padding: 14px;
+    padding: 14px 12px;
     font-size: 11px;
   }
 
   .table th,
   .table td {
-    padding: 7px 8px 7px 0;
+    padding-right: 8px;
   }
 
+  .table th:nth-child(2),
+  .table td:nth-child(2) {
+    display: none;
+  }
+
+  .table th,
   .table td:last-child {
     white-space: normal;
   }

@@ -1,0 +1,82 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fta-fg);
+  white-space: nowrap;
+}
+
+.mark {
+  flex: none;
+}
+
+.ink {
+  fill: currentColor;
+}
+
+.bolt {
+  fill: var(--fta-accent);
+}
+
+.name {
+  font-family: var(--fta-font-display);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.full {
+  color: var(--fta-muted);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+/* The pieces slide into place on load, and again on hover */
+.ink,
+.bolt {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: draw 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.bolt {
+  animation-delay: 80ms;
+}
+
+.bolt + .ink {
+  animation-delay: 160ms;
+}
+
+.logo:hover .ink,
+.logo:hover .bolt {
+  animation-name: redraw;
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes redraw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 420px) {
+  .full {
+    font-size: 13px;
+  }
+
+  .logo {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink,
+  .bolt {
+    animation: none !important;
+  }
+}

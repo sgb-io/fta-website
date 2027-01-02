@@ -1,90 +1,97 @@
 .sandbox-stage {
-  background: #f9f9f9;
-  padding: 20px;
+  margin-top: 32px;
 }
 
-.dark .sandbox-stage {
-  background: #2b2b2b;
+.sandbox-container {
+  display: grid;
+  gap: 32px 40px;
 }
 
 .sandbox-left,
 .sandbox-right {
-  margin: 0 20px;
-}
-
-.sandbox-container {
   display: flex;
   flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sandbox-label {
+  color: var(--fta-muted);
+  font-family: var(--fta-font-text);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .sandbox-textarea {
-  resize: none;
+  flex: 1;
   width: 100%;
-  min-height: 300px;
-  padding: 10px;
+  min-height: 320px;
+  padding: 18px 20px;
+  border: 1px solid #2b313b;
+  border-radius: 10px;
+  background: #0b0d12;
+  color: #e8edf4;
+  font-family: var(--fta-font-mono);
   font-size: 14px;
-  outline: none;
-  border: 1px solid gainsboro;
-  margin-top: 15px;
+  line-height: 1.6;
+  resize: vertical;
+  caret-color: var(--fta-brand-dark);
+}
+
+.sandbox-textarea:focus-visible {
+  outline: 2px solid var(--fta-accent-text);
+  outline-offset: 2px;
 }
 
 .halstead-table {
   width: 100%;
-  font-size: 12px;
+  margin-top: 12px;
+  font-size: 15px;
   text-align: left;
-  margin-top: 15px;
 }
 
-.output-ok {
-  background: #baefba;
-  padding: 4px;
-  color: #105307;
-  border-radius: 5px;
+.halstead-table :is(th, td) {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--fta-line);
+  font-weight: 400;
 }
 
-.output-could-be-better {
-  background: #fffaa5;
-  padding: 4px;
-  color: #806e15;
-  border-radius: 5px;
+.halstead-table thead th,
+.halstead-heading th {
+  color: var(--fta-muted);
 }
 
-.output-needs-improvement {
-  background: #fdc061;
-  padding: 4px;
-  color: #684505;
-  border-radius: 5px;
+.halstead-heading th {
+  padding-top: 20px;
+}
+
+.halstead-table :is(th, td):last-child:not([colspan]) {
+  text-align: right;
+}
+
+.halstead-table td:last-child {
+  font-family: var(--fta-font-mono);
+  font-size: 14px;
 }
 
 .output-tip {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .output-tip-list {
+  padding-left: 18px;
   list-style: disc;
-  padding-left: 10px;
 }
 
 .error-issue-link {
+  font-weight: 600;
   text-decoration: underline;
-  font-weight: bold;
 }
 
-@media (min-width: 1250px) {
+@media (min-width: 1000px) {
   .sandbox-container {
-    flex-direction: row;
-  }
-
-  .sandbox-left {
-    width: 60%;
-  }
-
-  .sandbox-right {
-    width: 40%;
-  }
-
-  .sandbox-textarea {
-    height: 500px;
+    grid-template-columns: 3fr 2fr;
   }
 }

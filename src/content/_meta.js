@@ -3,6 +3,12 @@ const meta = {
     title: "Introduction",
     type: "page",
     display: "hidden",
+    theme: {
+      layout: "full",
+      toc: false,
+      copyPage: false,
+      timestamp: false,
+    },
   },
   docs: {
     title: "Docs",
