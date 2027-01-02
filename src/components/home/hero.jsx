@@ -21,7 +21,7 @@ function Tab({ on, onClick, children }) {
   );
 }
 
-function CopyBox({ text }) {
+function CopyBox({ text, long = false }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -41,7 +41,7 @@ function CopyBox({ text }) {
 
   return (
     <div className={styles.copyBox}>
-      <code>
+      <code className={long ? styles.long : undefined}>
         {text.split(" ").map((word, i) => (
           <Fragment key={i}>
             {i > 0 && " "}
@@ -49,7 +49,7 @@ function CopyBox({ text }) {
           </Fragment>
         ))}
       </code>
-      <button type="button" onClick={copy}>
+      <button type="button" className={styles.copy} onClick={copy}>
         <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
       </button>
     </div>
@@ -111,7 +111,11 @@ export function Hero({ title, children }) {
               Give it to your coding agent
             </Tab>
           </div>
-          <CopyBox key={audience} text={audience === "you" ? COMMAND : AGENT_PROMPT} />
+          {audience === "you" ? (
+            <CopyBox key="you" text={COMMAND} />
+          ) : (
+            <CopyBox key="agent" text={AGENT_PROMPT} long />
+          )}
         </div>
       </section>
 

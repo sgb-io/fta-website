@@ -74,6 +74,12 @@
   }
 }
 
+@media (max-width: 340px) {
+  .full {
+    font-size: 11px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ink,
   .bolt {

@@ -124,6 +124,7 @@
 }
 
 .animated .typed {
+  text-overflow: clip;
   animation: type 0.7s steps(15) 0.25s backwards;
 }
 
@@ -131,10 +132,32 @@
   animation: caret 1.2s steps(1) backwards;
 }
 
-.animated tbody tr,
-.animated .footer {
+.animated .footer,
+.animated tbody td,
+.animated tbody td::before {
   animation: arrive 0.2s ease-out backwards;
   animation-delay: calc(1.05s + var(--row) * 45ms);
+}
+
+/* Until its result arrives, each cell holds a placeholder bar */
+.animated tbody td {
+  position: relative;
+  animation-name: reveal;
+}
+
+.animated tbody td::before {
+  position: absolute;
+  top: calc(50% - 5px);
+  left: 0;
+  width: calc(100% - 28px);
+  max-width: 120px;
+  height: 10px;
+  border-radius: 3px;
+  background: #1e232c;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  animation-name: placeholder;
 }
 
 @keyframes type {
@@ -158,6 +181,18 @@
   }
 }
 
+@keyframes reveal {
+  from {
+    color: transparent;
+  }
+}
+
+@keyframes placeholder {
+  from {
+    opacity: 1;
+  }
+}
+
 @keyframes arrive {
   from {
     opacity: 0;
@@ -168,8 +203,9 @@
 @media (prefers-reduced-motion: reduce) {
   .animated .typed,
   .animated .caret,
-  .animated tbody tr,
-  .animated .footer {
+  .animated .footer,
+  .animated tbody td,
+  .animated tbody td::before {
     animation: none;
   }
 }
@@ -191,8 +227,27 @@
     display: none;
   }
 
-  .table th,
   .table td:last-child {
+    white-space: normal;
+  }
+
+  /* "(Lower is better)": no room for it, but still there for screen readers */
+  .table th span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+
+@container (max-width: 300px) {
+  .table td:first-child {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .table th {
     white-space: normal;
   }
 }
