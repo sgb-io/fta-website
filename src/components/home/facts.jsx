@@ -5,8 +5,11 @@ import { DownloadIcon, RustLogo, SpeedIcon } from "../icons";
 import styles from "./home.module.css";
 
 const FILES_PER_SECOND = 1600;
+const format = (n) => n.toLocaleString("en-GB");
 
-// Counts to 1,600 in exactly one second, which is how long FTA would take
+// Counts to 1,600 in exactly one second, which is how long FTA would take. It
+// runs when someone scrolls to it; if it is on screen from the start, for
+// example after a refresh halfway down the page, the number just stays put.
 function FilesPerSecond() {
   const ref = useRef(null);
   const [count, setCount] = useState(FILES_PER_SECOND);
@@ -14,11 +17,16 @@ function FilesPerSecond() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const { top, bottom } = ref.current.getBoundingClientRect();
+    if (bottom > 0 && top < window.innerHeight) return;
+
     let frame;
+    frame = requestAnimationFrame(() => setCount(0));
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
+        cancelAnimationFrame(frame);
         const start = performance.now();
         const step = (now) => {
           const p = Math.max(0, Math.min(1, (now - start) / 1000));
@@ -27,7 +35,7 @@ function FilesPerSecond() {
         };
         frame = requestAnimationFrame(step);
       },
-      { threshold: 1 }
+      { threshold: 1, rootMargin: "0px 0px -60px" }
     );
     observer.observe(ref.current);
 
@@ -37,7 +45,11 @@ function FilesPerSecond() {
     };
   }, []);
 
-  return <span ref={ref}>{count.toLocaleString("en-GB")}</span>;
+  return (
+    <span ref={ref} role="img" aria-label={format(FILES_PER_SECOND)}>
+      {format(count)}
+    </span>
+  );
 }
 
 function Fact({ icon, label, children }) {
@@ -65,7 +77,7 @@ export function Facts() {
         icon={<RustLogo size={34} />}
         label="with swc parsing your TypeScript and JavaScript"
       >
-        Rust
+        Written in Rust
       </Fact>
     </dl>
   );

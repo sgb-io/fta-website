@@ -62,7 +62,9 @@ export class Scanner {
     this.scanned = 1;
     this.sweepAt = -1;
     this.mode = "tour"; // tour | hold | paused | still
-    this.visible = true;
+    this.visible = false; // any of it on screen: worth drawing
+    this.here = false; // most of it on screen: worth starting
+    this.readyAt = performance.now() + INTRO_MS;
     this.tweens = {};
     this.timers = [];
 
@@ -86,28 +88,27 @@ export class Scanner {
     });
 
     this.visibility = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const seen = entries.at(-1).intersectionRatio;
         const was = this.visible;
-        this.visible = entry.isIntersecting;
+        this.visible = seen >= 0.1;
         if (this.visible && !was) this.loop();
+        if (seen >= 0.5) this.arrive();
+        else if (!this.visible) this.leave();
       },
-      { threshold: 0.1 }
+      { threshold: [0, 0.1, 0.5] }
     );
-    this.visibility.observe(canvas);
-
     document.fonts?.ready.then(() => !this.destroyed && this.repaint());
-    this.repaint();
 
     if (this.reduced.matches) {
       this.freeze();
-      return;
+    } else {
+      // A faint outline of the code, until someone is here to see it scanned
+      this.scanned = 0;
+      this.onChange({ operators: 0, operands: 0 });
+      this.repaint();
     }
-
-    // Wait for the terminal to finish typing before the first scan
-    this.scanned = 0;
-    this.onChange({ operators: 0, operands: 0 });
-    this.loop();
-    this.later(INTRO_MS, () => this.visit(start));
+    this.visibility.observe(canvas);
   }
 
   destroy() {
@@ -135,6 +136,7 @@ export class Scanner {
 
   toggle() {
     if (this.mode === "paused") {
+      this.here = true;
       this.resume();
       return;
     }
@@ -148,6 +150,20 @@ export class Scanner {
 
   // ---- the tour
 
+  /** Scrolled into view: start, once the terminal has finished typing */
+  arrive() {
+    if (this.here) return;
+    this.here = true;
+    if (this.mode !== "tour") return;
+    this.later(Math.max(0, this.readyAt - performance.now()), () => this.visit(this.index));
+  }
+
+  /** Scrolled away: stop changing files until they are back */
+  leave() {
+    this.here = false;
+    if (this.mode === "tour") this.clearTimers();
+  }
+
   visit(index) {
     this.clearTimers();
     this.show(index, 1000);
@@ -157,7 +173,7 @@ export class Scanner {
 
   resume() {
     this.setMode("tour");
-    this.visit(this.index);
+    if (this.here) this.visit(this.index);
     this.loop();
   }
 
